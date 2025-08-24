@@ -13,14 +13,6 @@ The CNN designed for this project consists of multiple stages of convolutional a
 # Training the Model
 The network is trained with the Adam optimizer, chosen for its adaptive learning rate properties, which help it converge faster than traditional gradient descent. A reduced learning rate is used to prevent instability and large gradient updates that could destabilize training. Binary cross-entropy loss is applied because this is a two-class classification problem, where the output is a single probability. During training, metrics such as accuracy and loss are tracked for both the training and validation sets. Visualizations of these metrics are generated across epochs, allowing monitoring of whether the model is improving consistently, overfitting, or underfitting. A downward trend in loss accompanied by an upward trend in accuracy on both sets indicates proper learning, while divergence between training and validation curves signals overfitting.
 
-![alt text](https://github.com/benkwan26/image-classification/blob/main/figures/loss.png "Loss")
-
-Figure 1: Training and validation loss. Binary cross-entropy loss curves across epochs, showing optimization progress and generalization behaviour.
-
-![alt text](https://github.com/benkwan26/image-classification/blob/main/figures/accuracy.png "Accuracy")
-
-Figure 2. Training and validation accuracy. Accuracy curves across epochs, used to monitor classification performance and detect overfitting.
-
 # Evaluation
 Once training is complete, the model is evaluated more thoroughly to measure its performance beyond basic accuracy. Precision and recall are calculated to provide insights into how well the model balances false positives and false negatives. Accuracy alone may be misleading if one class dominates the dataset, but precision and recall ensure a more complete evaluation. The model can also be tested on individual images outside the dataset. For each image, the network produces a probability score, which is then thresholded at 0.5 to assign a class label. This probability gives additional insight into how confident the model is in its prediction, which can be especially important in applications where confidence levels matter.
 
